@@ -2,6 +2,22 @@
   "name": "dry-run",
   "private": true,
   "version": "0.1.0",
+  "description": "A whiteboard tab inside LeetCode that explains your code step by step with hand-drawn dry runs",
+  "keywords": [
+    "chrome-extension",
+    "leetcode",
+    "whiteboard",
+    "dry-run",
+    "dsa",
+    "algorithms",
+    "visualization",
+    "react",
+    "typescript",
+    "vite",
+    "claude",
+    "ai-tutor"
+  ],
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,0 +1,60 @@
+:root,
+:host {
+  --dryrun-page: #f0f0f0;
+  --dryrun-panel: #ffffff;
+  --dryrun-layer: #f7f7f8;
+  --dryrun-line: #e6e6e6;
+  --dryrun-ink: #262626;
+  --dryrun-muted: #5c5c5c;
+  --dryrun-faint: #8c8c8c;
+  --dryrun-orange: #ffa116;
+  --dryrun-orange-ink: #b86e00;
+  --dryrun-green: #1a9e4b;
+  --dryrun-blue: #1d6fe0;
+  --dryrun-purple: #7c3aed;
+  --dryrun-board: #fffefb;
+  --dryrun-marker: #2b2b2b;
+  --dryrun-sticky: #fff0a3;
+  --dryrun-sticky-ink: #3a3000;
+  --dryrun-hand-font: "Caveat", "Noto Sans Tamil", "Comic Sans MS", cursive;
+  --dryrun-ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Tamil", Roboto, Arial, sans-serif;
+}
+
+:host(.dryrun-dark) {
+  --dryrun-page: #1a1a1a;
+  --dryrun-panel: #262626;
+  --dryrun-layer: #2f2f2f;
+  --dryrun-line: #3a3a3a;
+  --dryrun-ink: #eff1f6;
+  --dryrun-muted: #9da0a8;
+  --dryrun-faint: #7a7d85;
+  --dryrun-orange-ink: #ffb84d;
+  --dryrun-green: #2cbb5d;
+  --dryrun-blue: #4ea1ff;
+  --dryrun-purple: #b892ff;
+  --dryrun-board: #1f1f1f;
+  --dryrun-marker: #e8e8e8;
+  --dryrun-sticky: #f3dd7a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dryrun-page: #1a1a1a;
+    --dryrun-panel: #262626;
+    --dryrun-layer: #2f2f2f;
+    --dryrun-line: #3a3a3a;
+    --dryrun-ink: #eff1f6;
+    --dryrun-muted: #9da0a8;
+    --dryrun-faint: #7a7d85;
+    --dryrun-orange-ink: #ffb84d;
+    --dryrun-green: #2cbb5d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root *,
+  :host * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

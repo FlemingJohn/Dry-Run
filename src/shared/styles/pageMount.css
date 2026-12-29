@@ -1,0 +1,32 @@
+.dryrun-hidden {
+  display: none !important;
+}
+
+#dryrun-whiteboard-host {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+}
+
+#dryrun-whiteboard-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+}
+
+#dryrun-whiteboard-tab svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+#dryrun-whiteboard-tab.dryrun-tab-open {
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 #ffa116;
+}

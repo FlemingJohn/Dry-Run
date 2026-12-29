@@ -21,7 +21,12 @@
 
 ## Contents
 
-[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Local setup](#local-setup) · [License](#license)
+1. [Overview](#overview)
+2. [Features](#features)
+3. [Architecture](#architecture)
+4. [Tech stack](#tech-stack)
+5. [Local setup](#local-setup)
+6. [License](#license)
 
 ## Overview
 

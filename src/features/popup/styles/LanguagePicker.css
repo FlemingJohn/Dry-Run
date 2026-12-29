@@ -1,0 +1,29 @@
+.language-picker {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.language-picker-legend {
+  width: 100%;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.language-picker-option {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--dryrun-line);
+  background: var(--dryrun-panel);
+  color: var(--dryrun-ink);
+  cursor: pointer;
+}
+
+.language-picker-option[aria-pressed="true"] {
+  border-color: var(--dryrun-orange);
+  color: var(--dryrun-orange-ink);
+  font-weight: 600;
+}

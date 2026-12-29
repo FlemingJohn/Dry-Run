@@ -1,0 +1,31 @@
+body {
+  margin: 0;
+  background: var(--dryrun-page);
+  color: var(--dryrun-ink);
+  font: 14px/1.45 var(--dryrun-ui-font);
+}
+
+.popup-app {
+  width: 340px;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.popup-header {
+  display: grid;
+  gap: 2px;
+}
+
+.popup-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.popup-subtitle,
+.popup-footnote,
+.popup-loading {
+  margin: 0;
+  color: var(--dryrun-muted);
+  font-size: 12px;
+}

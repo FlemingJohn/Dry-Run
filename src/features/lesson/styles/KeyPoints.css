@@ -1,0 +1,26 @@
+.key-points {
+  display: grid;
+  gap: 4px;
+}
+
+.key-points-heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--dryrun-orange-ink);
+}
+
+.key-points-list {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 2px;
+}
+
+.key-points-item {
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.key-points-item::marker {
+  color: var(--dryrun-orange);
+}

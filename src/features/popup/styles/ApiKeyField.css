@@ -1,0 +1,35 @@
+.api-key-field {
+  display: grid;
+  gap: 4px;
+}
+
+.api-key-field-label {
+  font-weight: 600;
+}
+
+.api-key-field-row {
+  display: flex;
+  gap: 6px;
+}
+
+.api-key-field-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--dryrun-line);
+  background: var(--dryrun-panel);
+  color: var(--dryrun-ink);
+  font-family: Menlo, Consolas, monospace;
+}
+
+.api-key-field-toggle {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--dryrun-line);
+  background: var(--dryrun-layer);
+  color: var(--dryrun-ink);
+  cursor: pointer;
+}

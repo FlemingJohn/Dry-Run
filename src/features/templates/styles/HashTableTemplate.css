@@ -1,0 +1,28 @@
+.hash-table-frame {
+  place-items: stretch;
+  min-width: 220px;
+}
+
+.hash-table-grid {
+  display: grid;
+  gap: 2px;
+}
+
+.hash-table-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 2px 10px;
+  border-radius: 8px;
+}
+
+.hash-table-heading {
+  font-family: var(--dryrun-ui-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dryrun-faint);
+}
+
+.hash-table-row-marked {
+  background: color-mix(in srgb, var(--dryrun-orange) 22%, transparent);
+}

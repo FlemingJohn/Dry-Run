@@ -1,0 +1,30 @@
+.whiteboard-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--dryrun-panel);
+  border: 1px solid var(--dryrun-line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.whiteboard-switch-text {
+  display: grid;
+}
+
+.whiteboard-switch-title {
+  font-weight: 600;
+}
+
+.whiteboard-switch-hint {
+  font-size: 12px;
+  color: var(--dryrun-muted);
+}
+
+.whiteboard-switch-input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--dryrun-orange);
+}

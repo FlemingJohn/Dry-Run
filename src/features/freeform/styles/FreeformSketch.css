@@ -1,0 +1,15 @@
+.freeform-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.freeform-arrows {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.freeform-arrow {
+  font-size: 22px;
+}

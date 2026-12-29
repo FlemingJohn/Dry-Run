@@ -1,0 +1,27 @@
+.stack-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.stack-plate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stack-plate .sketch-box {
+  min-width: 120px;
+}
+
+.stack-top-label {
+  font-size: 20px;
+  color: var(--dryrun-green);
+}
+
+.stack-base {
+  width: 140px;
+  border-bottom: 3px solid var(--dryrun-marker);
+  margin-top: 6px;
+}

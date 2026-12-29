@@ -1,0 +1,32 @@
+.recursion-tree {
+  overflow-x: auto;
+}
+
+.recursion-tree-level {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 18px 0 0;
+  position: relative;
+}
+
+.recursion-tree > .recursion-tree-level {
+  padding-top: 0;
+}
+
+.recursion-tree-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.recursion-tree-level .recursion-tree-level .recursion-tree-node::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  height: 18px;
+  border-left: 2px solid var(--dryrun-marker);
+}

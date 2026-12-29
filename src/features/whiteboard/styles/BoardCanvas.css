@@ -1,0 +1,11 @@
+.board-canvas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 36px;
+  align-items: flex-start;
+}
+
+.board-canvas-item {
+  min-width: 0;
+  max-width: 100%;
+}

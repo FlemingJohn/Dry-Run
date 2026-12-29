@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Chrome extension · LeetCode first · English and Tamil</b><br>
-  A Whiteboard tab inside LeetCode that explains your solution the way a good tutor does: a short intro, the key points, then a hand-drawn dry run, one step at a time.
+  A Whiteboard tab inside LeetCode that explains your own solution the way a good tutor does: a short intro, the key points, then a hand-drawn dry run, one step at a time.
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   <img alt="Vite" src="https://img.shields.io/badge/Vite-8-191919">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest_V3-191919">
   <img alt="Rough.js" src="https://img.shields.io/badge/Rough.js-4.6-191919">
-  <img alt="Claude" src="https://img.shields.io/badge/Claude-Opus_5.6-191919">
+  <img alt="Claude" src="https://img.shields.io/badge/Claude-API-191919">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-191919">
 </p>
 
@@ -21,184 +21,79 @@
 
 ## Contents
 
-[Problem](#problem) · [How it works](#how-it-works) · [Architecture](#architecture) · [Folder structure](#folder-structure) · [Tech stack](#tech-stack) · [Local setup](#local-setup) · [Privacy](#privacy) · [Roadmap](#roadmap) · [License](#license)
+[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Local setup](#local-setup) · [License](#license)
 
-## Problem
+## Overview
 
-When a LeetCode solution doesn't click, people open a YouTube video where someone draws the array, writes the hash map and walks through the loop by hand. That works, but it is someone else's code, on another page, at someone else's pace.
+When a LeetCode solution doesn't click, people open a YouTube video where someone draws the array, fills in the hash map and walks through the loop by hand. That works, but it is someone else's code, on another page, at someone else's pace.
 
-DryRun brings that whiteboard into LeetCode itself, for **your own code**:
+DryRun brings that whiteboard into LeetCode itself, for **your own code**. It adds a **Whiteboard** tab next to Description, Editorial, Solutions and Submissions. Press **Explain my code**, and the board starts empty, draws the data structures your code uses, and fills them in step by step while it explains what each line does.
 
-- **No tab switching:** the Whiteboard tab sits in LeetCode's own tab bar, next to Description, Editorial, Solutions and Submissions.
-- **Your code, not a stock answer:** the model reads the problem and the code in your editor, so the dry run follows what you wrote, bugs included.
-- **It feels like a whiteboard:** the board starts empty. Templates are drawn with a pen stroke, then values are written in by hand as the explanation reaches them.
+## Features
+
+- **A tab inside LeetCode:** the Whiteboard tab sits in LeetCode's own tab bar, not a side panel or a new window.
+- **Your code, not a stock answer:** the dry run follows the code in your editor, bugs included, and points out where it goes wrong.
+- **Explained like a tutor:** a short intro, the key points to notice, then the dry run, with a sticky note for each step.
+- **Feels like a real whiteboard:** templates are drawn empty with a pen stroke, and values are written in by hand as the explanation reaches them.
+- **Templates for common patterns:** array with pointers, hash table with Key and Value columns, trace table, recursion tree and stack, plus a free-form sketch when none fits.
 - **Your language:** explanations in English or Tamil.
-
-## How it works
-
-1. You write a solution in LeetCode and open the **Whiteboard** tab.
-2. You press **Explain my code**. DryRun reads the problem title, the description and the code in the editor.
-3. The background service worker sends them to Claude with your own API key and asks for a **lesson script**: a title, a short intro, key points, the empty templates to draw, and the dry-run steps with their board actions.
-4. The whiteboard plays the script back with no buttons to press:
-   - the intro and key points are written letter by letter,
-   - each template (array, hash table, trace table, recursion tree, stack) is drawn empty with a Rough.js pen stroke,
-   - each step writes its narration on a sticky note, then fills in values, moves pointers and marks lookups one action at a time.
-5. The script is saved in the browser for that problem, so you can replay it later.
-
-Templates are drawn only when the code needs them. A free-form box and arrow sketch is used only when no template fits.
+- **Your own key:** pick a Claude model and paste your Anthropic API key in the popup. The key stays in your browser.
+- **Replay any time:** each lesson is saved per problem, so you can watch it again later.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph LeetCode page
-        TabBar[LeetCode tab bar] --> TabButton[Whiteboard tab button]
-        Reader[Problem reader<br>title, description, editor code]
-        Shadow[Shadow DOM mount]
-    end
+<p align="center">
+  <img src="docs/architecture.svg" alt="DryRun architecture: the popup saves settings to chrome.storage.local; on the LeetCode page the content script finds the tab bar, adds the Whiteboard tab and reads the problem and code; the background service worker sends them to the Claude API and checks the lesson script; the whiteboard plays it back through the board builder, templates and handwriting" width="100%">
+</p>
 
-    subgraph Content script
-        Finder[Tab bar finder] --> TabButton
-        Watcher[Re-render watcher] --> Finder
-        TabButton --> Shadow
-        Shadow --> Whiteboard[WhiteboardApp]
-        Whiteboard --> Session[useWhiteboardSession]
-        Whiteboard --> Player[useLessonPlayer]
-        Player --> Beats[Lesson beats]
-        Player --> Board[Board builder]
-        Board --> Templates[Templates<br>array, hash table, trace table,<br>recursion tree, stack, free-form]
-        Templates --> Handwriting[Handwriting<br>Rough.js strokes, letter by letter]
-        Session --> Reader
-    end
-
-    subgraph Service worker
-        Messages[Message handler] --> Generator[Lesson generator]
-        Generator --> Prompt[Lesson script prompt]
-        Generator --> Client[Claude client<br>structured output]
-        Generator --> Checker[Lesson checker]
-    end
-
-    subgraph Popup
-        Settings[Whiteboard switch, site,<br>model, API key, language]
-    end
-
-    Session -- explain-code message --> Messages
-    Client -- JSON lesson script --> Claude[(Claude API)]
-    Settings --> Storage[(chrome.storage.local)]
-    Messages --> Storage
-    Session --> Storage
-```
-
-**Why the key never touches the page:** the API key is read only by the service worker. The LeetCode page and the content script send the problem and code as a message and get a checked lesson script back.
-
-**Why a shadow DOM:** LeetCode's styles and DryRun's styles can't leak into each other. The content script finds the tab bar by its tab names, not by class names, so a LeetCode class rename doesn't break it, and it adds the tab back whenever LeetCode redraws the page.
-
-**Why a lesson script:** the model never draws anything itself. It returns plain data (templates and actions), checked against a JSON schema, and the whiteboard decides how to draw it. That keeps the drawing consistent and the timing smooth.
-
-## Folder structure
-
-```
-src/
-├── features/
-│   ├── popup/
-│   │   ├── components/   PopupApp, WhiteboardSwitch, SitePicker, ModelPicker, ApiKeyField, LanguagePicker
-│   │   ├── hooks/        useModelOptions
-│   │   ├── styles/       one CSS file per component
-│   │   └── interfaces/   one props interface per component
-│   ├── lesson/
-│   │   ├── components/   LessonIntro, KeyPoints, StepNarration
-│   │   ├── hooks/        useLessonPlayer
-│   │   ├── styles/
-│   │   └── interfaces/
-│   ├── templates/
-│   │   ├── components/   ArrayTemplate, HashTableTemplate, TraceTableTemplate, RecursionTreeTemplate, StackTemplate
-│   │   ├── styles/
-│   │   └── interfaces/
-│   ├── freeform/
-│   │   ├── components/   FreeformSketch
-│   │   ├── styles/
-│   │   └── interfaces/
-│   ├── handwriting/
-│   │   ├── components/   HandwrittenText, SketchBox
-│   │   ├── hooks/        useWrittenLetters, useRoughOutline
-│   │   ├── styles/
-│   │   └── interfaces/
-│   └── whiteboard/
-│       ├── components/   WhiteboardApp, BoardCanvas
-│       ├── hooks/        useWhiteboardSession
-│       ├── styles/
-│       └── interfaces/
-├── shared/
-│   ├── hooks/            useSettings, useElementSize
-│   ├── styles/           theme, page mount styles
-│   ├── types/            settings, lesson script, board state, problem, messages
-│   └── interfaces/       ModelOption, SettingsState, ElementSize
-├── services/
-│   ├── ai/               model list, Claude client, lesson schema, generator, checker
-│   ├── lesson/           lesson beats, board builder
-│   └── storage/          settings storage, lesson storage
-├── sites/
-│   ├── leetcode/         tab bar finder, problem reader
-│   └── hackerrank/       next
-├── content/              content script: tab button, shadow DOM mount, re-render watcher, styles, font
-├── background/           service worker
-├── prompts/              lesson script prompt
-└── pages/                popup page
-```
-
-No component carries inline CSS. Each component's CSS lives in its feature's `styles` folder. The popup imports its CSS normally; the whiteboard's CSS is injected into the shadow root.
+1. **Popup:** you turn the whiteboard on, pick the site, model and language, and paste your API key. Everything is saved in `chrome.storage.local`.
+2. **Content script:** on a LeetCode problem page, it finds the tab bar by its tab names, adds the Whiteboard tab, and adds it back whenever LeetCode redraws the page.
+3. **Whiteboard tab:** a React app in a shadow DOM, so LeetCode's styles and DryRun's styles never mix. Explain my code reads the problem and your editor code and sends them to the service worker.
+4. **Service worker:** reads your settings and key, builds the lesson script prompt, calls Claude with a JSON schema, and checks the answer before sending it back. The page never sees your key.
+5. **Lesson player:** plays the script beat by beat: intro, key points, empty templates, then each step's narration and board actions. The board builder applies each action, and the handwriting layer draws it.
 
 ## Tech stack
 
 | Tool | What it does in DryRun |
 |---|---|
 | React 19 + TypeScript | Popup and whiteboard UI |
-| Vite 8 + CRXJS | Builds the Manifest V3 extension with hot reload in development |
-| Rough.js | Hand-drawn outlines for every template cell and box |
+| Vite 8 + CRXJS | Builds the Manifest V3 extension, with hot reload in development |
+| Rough.js | Hand-drawn outlines for template cells and boxes |
 | Caveat (Fontsource) | Handwriting font, written letter by letter |
 | Anthropic TypeScript SDK | Calls Claude from the service worker with structured JSON output |
-| chrome.storage.local | Settings, API key and saved lessons, all kept in your browser |
-
-### Models
-
-The popup offers Claude Opus 5.6 (default), Claude Sonnet 5.6, Claude Haiku 5.5 and Claude Fable 5.2. Requests use structured outputs, medium effort and, except on Haiku, Anthropic's server-side refusal fallback. Claude Opus 5.6 and Claude Fable 5.2 need an Anthropic account with 30-day data retention; under zero data retention, pick another model.
+| chrome.storage.local | Settings, API key and saved lessons, kept in your browser |
 
 ## Local setup
 
-You need Node.js 22 or newer, Chrome, and an Anthropic API key from the [Claude Console](https://platform.claude.com/).
+You need Node.js 22 or newer, Google Chrome, and an Anthropic API key.
 
-1. Clone the repo and install packages:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/FlemingJohn/Dry-Run.git
    cd Dry-Run
+   ```
+
+2. Install the packages:
+
+   ```bash
    npm install
    ```
 
-2. Build the extension:
+3. Build the extension:
 
    ```bash
    npm run build
    ```
 
-3. Open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and pick the `dist` folder.
-4. Click the DryRun icon, paste your API key, and pick a model and a language.
-5. Open any LeetCode problem, for example Two Sum, write a solution, open the **Whiteboard** tab and press **Explain my code**.
+4. Open `chrome://extensions` in Chrome.
+5. Turn on **Developer mode** in the top right corner.
+6. Click **Load unpacked** and choose the `dist` folder inside the project.
+7. Click the DryRun icon in the toolbar, paste your Anthropic API key, then pick a model and a language.
+8. Open any LeetCode problem, write your solution in the editor, and reload the page.
+9. Open the **Whiteboard** tab and click **Explain my code**.
 
-For development with hot reload, run `npm run dev` and load the `dist` folder the same way.
-
-## Privacy
-
-- Your API key is stored in `chrome.storage.local` in your browser and is read only by the extension's service worker.
-- The problem text and your code go only to the Anthropic API, and only when you press **Explain my code**.
-- Lessons are saved locally per problem. Nothing is sent to any other server.
-
-## Roadmap
-
-- HackerRank support through `src/sites/hackerrank`.
-- More templates: linked list, grid, graph, heap, two-pointer window.
-- Ask a follow-up question on the board.
-- More languages.
+To work on the code with hot reload, run `npm run dev` instead of step 3 and load the same `dist` folder.
 
 ## License
 

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-label="DryRun architecture: popup, content script with the Whiteboard tab inside LeetCode, background service worker, Claude API and local storage">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#6b6a66" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="760" fill="#ffffff"/>
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" fill="#191919">
+    <text x="40" y="52" font-size="24" font-weight="600">DryRun architecture</text>
+    <text x="40" y="76" font-size="14" fill="#6b6a66">How one press of "Explain my code" becomes a hand-drawn lesson inside LeetCode</text>
+
+    <rect x="40" y="110" width="230" height="270" rx="10" fill="#f7f7f5" stroke="#e4e4e2"/>
+    <text x="58" y="138" font-size="15" font-weight="600">Extension popup</text>
+    <text x="58" y="156" font-size="12" fill="#6b6a66">features/popup</text>
+    <g font-size="13">
+      <rect x="58" y="172" width="194" height="32" rx="6" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="70" y="193">Whiteboard on or off</text>
+      <rect x="58" y="212" width="194" height="32" rx="6" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="70" y="233">Site picker</text>
+      <rect x="58" y="252" width="194" height="32" rx="6" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="70" y="273">Model picker</text>
+      <rect x="58" y="292" width="194" height="32" rx="6" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="70" y="313">Your Anthropic API key</text>
+      <rect x="58" y="332" width="194" height="32" rx="6" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="70" y="353">Language: English or Tamil</text>
+    </g>
+
+    <rect x="40" y="480" width="230" height="150" rx="10" fill="#fff7e8" stroke="#ffa116"/>
+    <text x="58" y="510" font-size="15" font-weight="600">chrome.storage.local</text>
+    <text x="58" y="528" font-size="12" fill="#6b6a66">services/storage</text>
+    <text x="58" y="556" font-size="13">Settings and API key</text>
+    <text x="58" y="580" font-size="13">Saved lesson per problem</text>
+    <text x="58" y="604" font-size="13" fill="#6b6a66">Stays in your browser</text>
+
+    <rect x="310" y="110" width="520" height="600" rx="10" fill="#f7f7f5" stroke="#e4e4e2"/>
+    <text x="328" y="138" font-size="15" font-weight="600">LeetCode problem page</text>
+    <text x="328" y="156" font-size="12" fill="#6b6a66">content script · content, sites/leetcode</text>
+
+    <rect x="328" y="170" width="484" height="34" rx="6" fill="#ffffff" stroke="#e4e4e2"/>
+    <g font-size="13" fill="#6b6a66">
+      <text x="342" y="192">Description</text>
+      <text x="432" y="192">Editorial</text>
+      <text x="508" y="192">Solutions</text>
+      <text x="588" y="192">Submissions</text>
+    </g>
+    <text x="690" y="192" font-size="13" font-weight="600" fill="#191919">Whiteboard</text>
+    <rect x="688" y="199" width="74" height="2.5" fill="#ffa116"/>
+
+    <g font-size="13">
+      <rect x="328" y="218" width="152" height="58" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="340" y="242" font-weight="600">Tab bar finder</text>
+      <text x="340" y="262" font-size="12" fill="#6b6a66">finds tabs by name</text>
+      <rect x="494" y="218" width="152" height="58" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="506" y="242" font-weight="600">Re-render watcher</text>
+      <text x="506" y="262" font-size="12" fill="#6b6a66">adds the tab back</text>
+      <rect x="660" y="218" width="152" height="58" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="672" y="242" font-weight="600">Problem reader</text>
+      <text x="672" y="262" font-size="12" fill="#6b6a66">title, description, code</text>
+    </g>
+
+    <rect x="328" y="292" width="484" height="400" rx="10" fill="#ffffff" stroke="#ffa116" stroke-dasharray="6 4"/>
+    <text x="344" y="318" font-size="14" font-weight="600">Whiteboard tab · React in a shadow DOM</text>
+    <text x="344" y="336" font-size="12" fill="#6b6a66">features/whiteboard, lesson, templates, freeform, handwriting</text>
+
+    <g font-size="13">
+      <rect x="344" y="350" width="220" height="54" rx="8" fill="#f7f7f5" stroke="#e4e4e2"/>
+      <text x="356" y="373" font-weight="600">useWhiteboardSession</text>
+      <text x="356" y="392" font-size="12" fill="#6b6a66">asks, saves and reloads lessons</text>
+      <rect x="576" y="350" width="220" height="54" rx="8" fill="#f7f7f5" stroke="#e4e4e2"/>
+      <text x="588" y="373" font-weight="600">useLessonPlayer</text>
+      <text x="588" y="392" font-size="12" fill="#6b6a66">plays the lesson beat by beat</text>
+
+      <rect x="344" y="420" width="140" height="44" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="358" y="447">Intro</text>
+      <rect x="500" y="420" width="140" height="44" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="514" y="447">Key points</text>
+      <rect x="656" y="420" width="140" height="44" rx="8" fill="#fff0a3" stroke="#e8d36a"/>
+      <text x="670" y="447">Step narration</text>
+
+      <rect x="344" y="480" width="452" height="40" rx="8" fill="#f7f7f5" stroke="#e4e4e2"/>
+      <text x="358" y="505" font-weight="600">Board builder</text>
+      <text x="460" y="505" font-size="12" fill="#6b6a66">applies each action to empty templates</text>
+    </g>
+
+    <g font-size="12">
+      <rect x="344" y="536" width="68" height="34" rx="6" fill="#ffffff" stroke="#191919"/>
+      <text x="378" y="557" text-anchor="middle">Array</text>
+      <rect x="420" y="536" width="80" height="34" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+      <text x="460" y="557" text-anchor="middle" fill="#7c3aed">Hash table</text>
+      <rect x="508" y="536" width="82" height="34" rx="6" fill="#ffffff" stroke="#191919"/>
+      <text x="549" y="557" text-anchor="middle">Trace table</text>
+      <rect x="598" y="536" width="96" height="34" rx="6" fill="#ffffff" stroke="#191919"/>
+      <text x="646" y="557" text-anchor="middle">Recursion tree</text>
+      <rect x="702" y="536" width="44" height="34" rx="6" fill="#ffffff" stroke="#1a9e4b"/>
+      <text x="724" y="557" text-anchor="middle" fill="#1a9e4b">Stack</text>
+      <rect x="754" y="536" width="42" height="34" rx="6" fill="#ffffff" stroke="#6b6a66" stroke-dasharray="3 2"/>
+      <text x="775" y="557" text-anchor="middle" fill="#6b6a66">Free</text>
+    </g>
+    <text x="344" y="590" font-size="12" fill="#6b6a66">Templates start empty, then the AI's values fill in one by one</text>
+
+    <rect x="344" y="604" width="452" height="72" rx="8" fill="#fffefb" stroke="#e4e4e2"/>
+    <text x="358" y="628" font-size="13" font-weight="600">Handwriting</text>
+    <text x="358" y="648" font-size="12" fill="#6b6a66">Rough.js outlines drawn like a pen stroke</text>
+    <text x="358" y="666" font-size="12" fill="#6b6a66">Caveat letters written one at a time</text>
+    <path d="M640 630 L692 628 L694 664 L641 666 Z" fill="none" stroke="#191919" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="667" y="656" font-family="Caveat, cursive" font-size="24" font-weight="700" text-anchor="middle">7</text>
+    <path d="M708 629 L760 631 L758 665 L707 663 Z" fill="none" stroke="#1a9e4b" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="733" y="656" font-family="Caveat, cursive" font-size="24" font-weight="700" text-anchor="middle">11</text>
+
+    <rect x="900" y="110" width="230" height="420" rx="10" fill="#f7f7f5" stroke="#e4e4e2"/>
+    <text x="916" y="138" font-size="15" font-weight="600">Background service worker</text>
+    <text x="916" y="156" font-size="12" fill="#6b6a66">background, services/ai, prompts</text>
+    <g font-size="13">
+      <rect x="916" y="172" width="198" height="52" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="928" y="194" font-weight="600">Message handler</text>
+      <text x="928" y="212" font-size="12" fill="#6b6a66">reads settings and key</text>
+      <rect x="916" y="240" width="198" height="52" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="928" y="262" font-weight="600">Lesson generator</text>
+      <text x="928" y="280" font-size="12" fill="#6b6a66">problem, code, language</text>
+      <rect x="916" y="308" width="198" height="52" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="928" y="330" font-weight="600">Lesson script prompt</text>
+      <text x="928" y="348" font-size="12" fill="#6b6a66">intro, key points, steps</text>
+      <rect x="916" y="376" width="198" height="52" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="928" y="398" font-weight="600">Claude client</text>
+      <text x="928" y="416" font-size="12" fill="#6b6a66">JSON schema output</text>
+      <rect x="916" y="444" width="198" height="52" rx="8" fill="#ffffff" stroke="#e4e4e2"/>
+      <text x="928" y="466" font-weight="600">Lesson checker</text>
+      <text x="928" y="484" font-size="12" fill="#6b6a66">drops anything invalid</text>
+    </g>
+
+    <rect x="1160" y="370" width="100" height="64" rx="10" fill="#191919"/>
+    <text x="1210" y="398" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Claude API</text>
+    <text x="1210" y="418" font-size="12" fill="#d6d6d3" text-anchor="middle">your key</text>
+  </g>
+
+  <g fill="none" stroke="#6b6a66" stroke-width="1.4" stroke-dasharray="5 4">
+    <path d="M155 380 L155 476" marker-end="url(#arrow)"/>
+    <path d="M404 218 L404 208" marker-end="url(#arrow)"/>
+    <path d="M736 276 L736 292" marker-end="url(#arrow)"/>
+    <path d="M812 372 C 860 372, 860 198, 912 198" marker-end="url(#arrow)"/>
+    <path d="M916 470 C 860 470, 860 640, 816 640" marker-end="url(#arrow)"/>
+    <path d="M1015 224 L1015 236" marker-end="url(#arrow)"/>
+    <path d="M1015 292 L1015 304" marker-end="url(#arrow)"/>
+    <path d="M1015 360 L1015 372" marker-end="url(#arrow)"/>
+    <path d="M1015 428 L1015 440" marker-end="url(#arrow)"/>
+    <path d="M1114 402 L1156 402" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M1015 530 L1015 730 L155 730 L155 634" marker-end="url(#arrow)"/>
+    <path d="M344 380 C 300 380, 300 560, 274 560" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="Inter, ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b6a66">
+    <text x="164" y="432">saves settings</text>
+    <text x="886" y="290" transform="rotate(-90 886 290)" text-anchor="middle">problem + code</text>
+    <text x="886" y="560" transform="rotate(-90 886 560)" text-anchor="middle">lesson script</text>
+    <text x="1135" y="392" text-anchor="middle">JSON</text>
+    <text x="572" y="748" text-anchor="middle">reads settings and your API key</text>
+    <text x="290" y="470" transform="rotate(-90 290 470)" text-anchor="middle">saves lessons</text>
+  </g>
+</svg>

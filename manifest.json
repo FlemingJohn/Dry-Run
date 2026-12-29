@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "DryRun",
+  "version": "0.1.0",
+  "description": "A whiteboard tab inside LeetCode that explains your code step by step, like a tutor drawing on a board.",
+  "action": {
+    "default_popup": "src/pages/popup.html",
+    "default_title": "DryRun"
+  },
+  "background": {
+    "service_worker": "src/background/serviceWorker.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["src/content/main.tsx"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.anthropic.com/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": ["https://leetcode.com/*"]
+    }
+  ]
+}

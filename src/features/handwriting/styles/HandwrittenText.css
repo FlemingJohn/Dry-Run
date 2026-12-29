@@ -1,0 +1,5 @@
+.handwritten-text {
+  font-family: var(--dryrun-hand-font);
+  color: var(--dryrun-marker);
+  white-space: pre-wrap;
+}

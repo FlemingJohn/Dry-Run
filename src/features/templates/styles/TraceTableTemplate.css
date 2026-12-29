@@ -1,0 +1,22 @@
+.trace-table-frame {
+  place-items: stretch;
+}
+
+.trace-table {
+  border-collapse: collapse;
+  font-size: 22px;
+}
+
+.trace-table th {
+  font-family: var(--dryrun-ui-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dryrun-faint);
+  text-align: left;
+  padding: 2px 14px 6px 4px;
+}
+
+.trace-table td {
+  padding: 2px 14px 2px 4px;
+  border-top: 1px dashed var(--dryrun-line);
+}

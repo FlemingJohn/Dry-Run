@@ -56,7 +56,19 @@ function addTraceRow(state: BoardItemState, action: BoardAction) {
   state.traceRows.push(action.values);
 }
 
+function hasTreeNode(state: BoardItemState, nodeId: string): boolean {
+  for (const node of state.treeNodes) {
+    if (node.id === nodeId) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function addTreeNode(state: BoardItemState, action: BoardAction) {
+  if (action.key === "" || hasTreeNode(state, action.key)) {
+    return;
+  }
   state.treeNodes.push({ id: action.key, text: action.value, parent: action.parent });
 }
 

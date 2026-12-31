@@ -1,5 +1,9 @@
 import type { ProblemSnapshot } from "../../shared/types/problem";
 
+export function isProblemPage(): boolean {
+  return window.location.pathname.startsWith("/problems/");
+}
+
 export function readProblemSlug(): string {
   const pathParts = window.location.pathname.split("/");
   if (pathParts.length < 3) {

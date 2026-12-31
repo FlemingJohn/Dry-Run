@@ -41,7 +41,8 @@ function readText(content: BetaContentBlock[]): string {
 
 export async function askClaude(request: ClaudeRequest): Promise<string> {
   const client = new Anthropic({ apiKey: request.apiKey, dangerouslyAllowBrowser: true });
-  const response = await client.beta.messages.create(buildParameters(request));
+  const responseStream = client.beta.messages.stream(buildParameters(request));
+  const response = await responseStream.finalMessage();
   if (response.stop_reason === "refusal") {
     throw new Error("Claude declined to explain this code.");
   }

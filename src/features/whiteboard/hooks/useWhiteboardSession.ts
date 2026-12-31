@@ -39,7 +39,7 @@ export function useWhiteboardSession(problemSlug: string, readProblem: () => Pro
       showFailure(response.error);
       return;
     }
-    await saveLesson(problemSlug, response.script);
+    await saveLesson(problem.slug, response.script);
     setScript(response.script);
     setStatus("ready");
     setMessage("");

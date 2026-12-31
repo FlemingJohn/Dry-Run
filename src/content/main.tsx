@@ -1,6 +1,7 @@
 import { readSettings } from "../services/storage/settingsStorage";
 import { findLeetCodeTabBar } from "../sites/leetcode/tabBarFinder";
 import type { LeetCodeTabBar } from "../sites/leetcode/tabBarFinder";
+import { isProblemPage } from "../sites/leetcode/problemReader";
 import { insertWhiteboardTab, isWhiteboardTabPlaced } from "./whiteboardTabButton";
 import { closeWhiteboardPanel, openWhiteboardPanel } from "./whiteboardMount";
 import { watchForRerenders } from "./rerenderWatcher";
@@ -8,7 +9,7 @@ import { addPageStyles } from "./pageStyles";
 import { loadHandwritingFont } from "./fontLoader";
 
 function placeWhiteboardTab() {
-  if (isWhiteboardTabPlaced()) {
+  if (!isProblemPage() || isWhiteboardTabPlaced()) {
     return;
   }
   const tabBar = findLeetCodeTabBar();
